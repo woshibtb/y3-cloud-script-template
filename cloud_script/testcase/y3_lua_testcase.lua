@@ -7,3 +7,5 @@ RegisterEvent("LuaMsgEvent", function(event_id, role_id, event_name, evalue)
 	LogInfo("LuaMsgEvent->" .. data.msg)
 	MsSendMlEvent(player_index, "ClientLuaMsg", cjson.encode({ msg = "来自云脚本，发往客户端lua环境的消息" }))
 end)
+
+Log.info("GuideHello: listener ready")

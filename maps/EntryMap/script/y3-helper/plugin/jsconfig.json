@@ -1,7 +1,7 @@
 {
     "compilerOptions": {
         "checkJs": true,
-        "alwaysStrict": true,
+        "strict": false,
         "module": "Node16",
         "target": "ES2022",
         "lib": [

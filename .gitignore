@@ -24,3 +24,6 @@ maps/EntryMap/script/y3/.codemaker/
 # 系统文件
 .DS_Store
 Thumbs.db
+
+# Y3 Lua 框架（编辑器内置，不入库）
+maps/EntryMap/script/y3/

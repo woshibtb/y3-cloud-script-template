@@ -11,6 +11,8 @@ end
 
 
 y3.game:event('键盘-按下', 'SPACE', function()
+
+	print('--------> 键盘-按下 空格')
 	-- 与ECA类似，lua环境发送和接收的信息都会被直接处理成table
 	y3.game.send_mlscript_msg("LuaMsgEvent", {
 		player = 1,
@@ -25,6 +27,7 @@ y3.game:event("玩家-收到云脚本消息", function (trg, data)
 	local ename = data.mlscript_event_name
 	local edata = data.mlscript_event_data
 
+	print('--------> 玩家-收到云脚本消息')
 	if ename ~= "ClientLuaMsg" then return end
 
 	print(edata.msg)

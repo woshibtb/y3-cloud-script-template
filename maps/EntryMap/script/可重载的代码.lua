@@ -46,11 +46,19 @@ local function bind_cloud_demo_buttons()
     end
 end
 
-y3.game:event('游戏-初始化', bind_cloud_demo_buttons)
+-- 标记游戏是否已初始化（demo_state 跨热重载保留，热重载时仍为 true）。
+local game_ready = demo_state.ui_ready
 
--- 热重载时如果界面已经初始化，立即补绑一次。
+y3.game:event('游戏-初始化', function (_, _, _)
+    demo_state.ui_ready = true
+    game_ready = true
+    bind_cloud_demo_buttons()
+end)
+
+-- 热重载时界面已就绪，立即补绑一次；首次加载阶段跳过，
+-- 因为编辑器摆放的 UI 要到游戏初始化之后才能访问，提前访问会报 KeyError。
 local bind_ok, bind_err = pcall(function ()
-    if y3.player.get_local() then
+    if game_ready and y3.player.get_local() then
         bind_cloud_demo_buttons()
     end
 end)
